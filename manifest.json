@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "date": "2026-12-25",
+      "prevDate": "2026-12-24",
+      "file": "entries/2026-12-25.json",
+      "size": 166778
+    },
+    {
+      "date": "2026-12-28",
+      "prevDate": "2026-12-25",
+      "file": "entries/2026-12-28.json",
+      "size": 165873
+    }
+  ]
+}
