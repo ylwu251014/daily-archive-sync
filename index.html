@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- etf-viewer v5 2026-12-29 -->
+<!-- etf-viewer v6 2026-12-29 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +22,7 @@
 </style>
 </head>
 <body>
-<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v5</span><div class="dates" id="dates"></div></header>
+<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v6</span><div class="dates" id="dates"></div></header>
 <div id="msg">正在读取最新日报…</div>
 <iframe id="view" title="日报" style="display:none"></iframe>
 <script>
@@ -61,16 +61,31 @@
       try{
         var doc=view.contentDocument;if(!doc||!doc.body)return;
         var st=doc.createElement('style');
-        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}[id^="pos-"]{scroll-margin-top:110px}.sub-title{scroll-margin-top:110px}';
+        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}[id^="pos-"]{scroll-margin-top:110px}.sub-title{scroll-margin-top:110px}.nbar,.nbox-sub,.nbox-tools{display:none!important}.nbox-body.is-ph{display:none!important}.nbox:has(>.nbox-body.is-ph){display:none!important}';
         doc.head.appendChild(st);
-        // hide stale cloud-sync placeholder text from report template
+        // v6: strip misleading edit/cloud-sync affordances; editing here does not sync.
+        // Keep only real seeded note text, read-only; empty placeholder boxes vanish.
         try{
+          doc.querySelectorAll('.nbar,.nbox-sub,.nbox-tools').forEach(function(el){el.remove();});
+          doc.querySelectorAll('.nbox').forEach(function(box){
+            var body=box.querySelector('.nbox-body');
+            if(!body){box.remove();return;}
+            body.removeAttribute('contenteditable');
+            var txt=(body.textContent||'').trim();
+            var seed=(body.getAttribute('data-seed')||'').trim();
+            if(body.classList.contains('is-ph')||(!txt&&!seed)){box.remove();}
+            else if(!txt&&seed){body.textContent=seed;}
+          });
           var walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);
           var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
           nodes.forEach(function(n){
-            if(n.nodeValue&&n.nodeValue.indexOf('云同步不可用')>=0){
+            if(!n.nodeValue)return;
+            if(/云同步不可用|点击文字即可编辑|点击这里记录|可逐栏直接编辑/.test(n.nodeValue)){
+              n.nodeValue=n.nodeValue
+                .replace(/云同步不可用\s*[·・]?\s*配置未加载/g,'')
+                .replace(/点击文字即可编辑\s*[·・]?\s*云端同步/g,'')
+                .replace(/点击文字即可编辑/g,'').replace(/云同步不可用/g,'');
               var el=n.parentElement;
-              n.nodeValue=n.nodeValue.replace(/云同步不可用\s*[·・]?\s*配置未加载/g,'').replace(/云同步不可用/g,'');
               if(el&&!(el.textContent||'').trim())el.style.display='none';
             }
           });
