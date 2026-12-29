@@ -53,10 +53,39 @@
       reports.push(obj);
       key=await shaKey(obj.html);
     }
+    view.addEventListener('load',function(){
+      try{
+        var doc=view.contentDocument;if(!doc||!doc.body)return;
+        var st=doc.createElement('style');
+        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}';
+        doc.head.appendChild(st);
+        function resize(){
+          var h=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
+          if(h>0)view.style.height=h+'px';
+        }
+        resize();setTimeout(resize,300);setTimeout(resize,1200);
+        if(window.ResizeObserver)new ResizeObserver(resize).observe(doc.body);
+        doc.addEventListener('click',function(ev){
+          var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+          if(!a)return;
+          var id=decodeURIComponent((a.getAttribute('href')||'').slice(1));
+          if(!id)return;
+          var t=doc.getElementById(id);
+          if(!t)return;
+          ev.preventDefault();ev.stopPropagation();
+          resize();
+          var y=t.getBoundingClientRect().top+window.scrollY-64;
+          window.scrollTo({top:y,behavior:'smooth'});
+          t.classList.add('jump-hl');
+          setTimeout(function(){t.classList.remove('jump-hl');},2200);
+        },true);
+      }catch(e){}
+    });
     function show(idx){
       var r=reports[idx];
       cur.textContent=r.date+(idx===reports.length-1?' · 最新':'');
       msg.style.display='none';view.style.display='block';
+      view.style.height='';window.scrollTo(0,0);
       view.srcdoc=r.html;
       Array.prototype.forEach.call(dates.children,function(b,j){b.className=(j===idx?'on':'');});
       document.title=r.title||'ETF 持仓日报';
