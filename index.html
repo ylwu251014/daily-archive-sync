@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- etf-viewer v3 2026-12-29 -->
+<!-- etf-viewer v4 2026-12-29 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +22,7 @@
 </style>
 </head>
 <body>
-<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v3</span><div class="dates" id="dates"></div></header>
+<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v4</span><div class="dates" id="dates"></div></header>
 <div id="msg">正在读取最新日报…</div>
 <iframe id="view" title="日报" style="display:none"></iframe>
 <script>
@@ -61,7 +61,7 @@
       try{
         var doc=view.contentDocument;if(!doc||!doc.body)return;
         var st=doc.createElement('style');
-        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}[id^="pos-"]{scroll-margin-top:72px}.sub-title{scroll-margin-top:72px}';
+        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}[id^="pos-"]{scroll-margin-top:110px}.sub-title{scroll-margin-top:110px}';
         doc.head.appendChild(st);
         function resize(){
           var h=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
