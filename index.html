@@ -74,7 +74,12 @@
           if(!t)return;
           ev.preventDefault();ev.stopPropagation();
           resize();
-          var y=t.getBoundingClientRect().top+window.scrollY-64;
+          var dest=t;
+          var subs=t.querySelectorAll('.sub-title');
+          for(var k=0;k<subs.length;k++){
+            if((subs[k].textContent||'').trim()==='交易记录'){dest=subs[k];break;}
+          }
+          var y=window.scrollY+view.getBoundingClientRect().top+dest.getBoundingClientRect().top-64;
           window.scrollTo({top:y,behavior:'smooth'});
           t.classList.add('jump-hl');
           setTimeout(function(){t.classList.remove('jump-hl');},2200);
