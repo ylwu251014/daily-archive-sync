@@ -1,7 +1,11 @@
 <!DOCTYPE html>
+<!-- etf-viewer v3 2026-12-29 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>ETF 持仓日报</title>
@@ -18,7 +22,7 @@
 </style>
 </head>
 <body>
-<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><div class="dates" id="dates"></div></header>
+<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v3</span><div class="dates" id="dates"></div></header>
 <div id="msg">正在读取最新日报…</div>
 <iframe id="view" title="日报" style="display:none"></iframe>
 <script>
@@ -57,7 +61,7 @@
       try{
         var doc=view.contentDocument;if(!doc||!doc.body)return;
         var st=doc.createElement('style');
-        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}';
+        st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}[id^="pos-"]{scroll-margin-top:72px}.sub-title{scroll-margin-top:72px}';
         doc.head.appendChild(st);
         function resize(){
           var h=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
@@ -79,8 +83,7 @@
           for(var k=0;k<subs.length;k++){
             if((subs[k].textContent||'').trim()==='交易记录'){dest=subs[k];break;}
           }
-          var y=window.scrollY+view.getBoundingClientRect().top+dest.getBoundingClientRect().top-64;
-          window.scrollTo({top:y,behavior:'smooth'});
+          dest.scrollIntoView({block:'start',behavior:'smooth'});
           t.classList.add('jump-hl');
           setTimeout(function(){t.classList.remove('jump-hl');},2200);
         },true);
