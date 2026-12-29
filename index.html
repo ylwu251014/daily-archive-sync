@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- etf-viewer v4 2026-12-29 -->
+<!-- etf-viewer v5 2026-12-29 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +22,7 @@
 </style>
 </head>
 <body>
-<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v4</span><div class="dates" id="dates"></div></header>
+<header><b>ETF 持仓日报</b><span id="cur">加载中…</span><span style="font-size:11px;color:#9aa5b5">v5</span><div class="dates" id="dates"></div></header>
 <div id="msg">正在读取最新日报…</div>
 <iframe id="view" title="日报" style="display:none"></iframe>
 <script>
@@ -63,6 +63,19 @@
         var st=doc.createElement('style');
         st.textContent='.jump-hl{outline:3px solid #3f6fd8!important;outline-offset:2px;border-radius:8px;transition:outline-color .3s}[id^="pos-"]{scroll-margin-top:110px}.sub-title{scroll-margin-top:110px}';
         doc.head.appendChild(st);
+        // hide stale cloud-sync placeholder text from report template
+        try{
+          var walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);
+          var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+          nodes.forEach(function(n){
+            if(n.nodeValue&&n.nodeValue.indexOf('云同步不可用')>=0){
+              var el=n.parentElement;
+              n.nodeValue=n.nodeValue.replace(/云同步不可用\s*[·・]?\s*配置未加载/g,'').replace(/云同步不可用/g,'');
+              if(el&&!(el.textContent||'').trim())el.style.display='none';
+            }
+          });
+        }catch(e){}
+
         function resize(){
           var h=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
           if(h>0)view.style.height=h+'px';
