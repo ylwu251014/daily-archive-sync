@@ -18,6 +18,18 @@
       "prevDate": "2026-12-28",
       "file": "entries/2026-12-29.json",
       "size": 166691
+    },
+    {
+      "date": "2026-12-30",
+      "prevDate": "2026-12-29",
+      "file": "entries/2026-12-30.json",
+      "size": 163724
+    },
+    {
+      "date": "2026-12-31",
+      "prevDate": "2026-12-30",
+      "file": "entries/2026-12-31.json",
+      "size": 167170
     }
   ]
 }
